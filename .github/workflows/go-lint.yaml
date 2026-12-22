@@ -1,0 +1,25 @@
+name: Go Lint
+permissions:
+  contents: read
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '**.go'
+      - 'go.mod'
+      - '.golangci.yaml'
+      - '.github/workflows/go-lint.yaml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - '**.go'
+      - 'go.mod'
+      - '.golangci.yaml'
+      - '.github/workflows/go-lint.yaml'
+  workflow_dispatch:
+
+jobs:
+  lint:
+    uses: grokify/.github/.github/workflows/go-lint.yaml@8f431ec09302b2442ce764bb62cca4b7cc8166ac

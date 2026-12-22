@@ -1,0 +1,27 @@
+name: Go SAST (CodeQL)
+permissions:
+  actions: read
+  contents: read
+  security-events: write
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '**.go'
+      - 'go.mod'
+      - '.github/workflows/go-sast-codeql.yaml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - '**.go'
+      - 'go.mod'
+      - '.github/workflows/go-sast-codeql.yaml'
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+jobs:
+  sast:
+    uses: grokify/.github/.github/workflows/go-sast-codeql.yaml@8f431ec09302b2442ce764bb62cca4b7cc8166ac

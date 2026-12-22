@@ -1,0 +1,23 @@
+name: Go CI
+permissions:
+  contents: read
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '**.go'
+      - 'go.mod'
+      - '.github/workflows/go-ci.yaml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - '**.go'
+      - 'go.mod'
+      - '.github/workflows/go-ci.yaml'
+  workflow_dispatch:
+
+jobs:
+  ci:
+    uses: grokify/.github/.github/workflows/go-ci.yaml@8f431ec09302b2442ce764bb62cca4b7cc8166ac
